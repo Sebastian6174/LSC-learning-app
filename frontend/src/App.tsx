@@ -92,7 +92,7 @@ export function App() {
 
       <main className="app__main">
         <CameraView tracker={tracker} onFrame={handleFrame}>
-          <CaptureOverlay phase={capture.phase} />
+          <CaptureOverlay phase={capture.phase} live={capture.live} />
         </CameraView>
 
         <aside className="panel">

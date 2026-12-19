@@ -39,6 +39,12 @@ La cámara solo funciona en `localhost` o por HTTPS.
 ..\.venv\Scripts\python -m scripts.evaluate       # precisión con TUS grabaciones
 ```
 
+Desde `frontend/` (Node 22.18+ ejecuta TypeScript sin compilar):
+
+```powershell
+npm test   # segmentación por pausas con escenas sintéticas
+```
+
 ## Estructura
 
 ```
@@ -53,8 +59,10 @@ backend/
 frontend/
   src/landmarks/       MediaPipe → Frame, y el dibujo del esqueleto
   src/capture.ts       cuenta regresiva + grabación de cuadros
+  src/segmenter.ts     segmentación por pausas (reposo o manos quietas)
   src/api.ts           cliente de la API
   src/components/      cámara, Enseñar, Reconocer
+  tests/               pruebas del segmentador (node --test)
 ```
 
 ## Etapas
@@ -62,7 +70,7 @@ frontend/
 - [x] **0. Ver los puntos**: cámara, MediaPipe y esqueleto en tiempo real.
 - [x] **1. Enseñar + base de datos**: grabar 5 veces una seña y guardarla (FastAPI + SQLite).
 - [x] **2. Reconocer sin entrenar**: normalización, prototipo = promedio, distancia y radio.
-- [ ] **3. Segmentación**: detectar dónde empieza y termina cada seña por pausas.
+- [x] **3. Segmentación**: detectar dónde empieza y termina cada seña por pausas.
 - [ ] **4. Conversar**: glosas → LLM → frase en español → voz.
 - [ ] **5. Codificador entrenado**: metaaprendizaje (prototypical networks).
 - [ ] **6. Practicar**: retroalimentación por forma, posición y movimiento.
@@ -71,5 +79,10 @@ frontend/
 ## Notas de diseño
 
 - Se guardan **coordenadas, nunca video**.
+- **Segmentación** (Reconocer → *Por pausas*): una seña empieza cuando una mano por
+  encima de la línea de reposo se mueve, y termina cuando las manos bajan (200 ms) o
+  se quedan quietas (450 ms). Todo se mide en anchos de hombros. Los umbrales están en
+  `DEFAULT_OPTIONS` de `frontend/src/segmenter.ts`; la barra de velocidad del panel
+  sirve para ajustarlos con la cámara real.
 - `Frame.leftHand` / `rightHand` son las manos **reales** de la persona. La imagen
   solo se espeja al mostrarla (CSS), no en los datos.
