@@ -1,0 +1,136 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0f0f12;
+  color: #e4e4e7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app__header {
+  display: flex; align-items: baseline; gap: 1rem;
+  padding: 0.9rem 1.5rem; border-bottom: 1px solid #27272a;
+}
+.app__header h1 { margin: 0; font-size: 1.25rem; }
+.app__stage { color: #a1a1aa; font-size: 0.9rem; }
+
+.app__main {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1.5rem; padding: 1.5rem; align-items: start;
+}
+@media (max-width: 900px) { .app__main { grid-template-columns: 1fr; } }
+
+.camera {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #18181b; border-radius: 12px; overflow: hidden;
+}
+.camera__layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; transform: scaleX(-1); /* vista espejo, como un espejo real */
+}
+.camera__message {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 2rem; text-align: center; color: #a1a1aa; background: rgba(15, 15, 18, 0.6);
+}
+.camera__message--error { color: #fca5a5; }
+
+.panel { display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.92rem; line-height: 1.5; }
+.panel section { background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 1rem 1.1rem; }
+.panel h2 { margin: 0 0 0.6rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #a1a1aa; }
+.panel p, .panel ol { margin: 0 0 0.75rem; }
+.panel ol { padding-left: 1.2rem; }
+
+.status { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.status li { display: flex; align-items: center; gap: 0.6rem; }
+.status__label { flex: 1; }
+.status__value { color: #a1a1aa; font-variant-numeric: tabular-nums; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+button {
+  font: inherit; color: #0f0f12; background: #e4e4e7; border: 0;
+  border-radius: 8px; padding: 0.5rem 0.9rem; cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: default; }
+.error { color: #fca5a5; }
+
+/* --- Etapas 1 y 2 --------------------------------------------------------- */
+
+.app__header { justify-content: space-between; align-items: center; }
+.tabs { display: flex; gap: 0.25rem; background: #18181b; padding: 0.25rem; border-radius: 10px; }
+.tabs__tab { background: transparent; color: #a1a1aa; padding: 0.4rem 0.9rem; }
+.tabs__tab--active { background: #3f3f46; color: #fafafa; }
+
+.status--compact { grid-auto-flow: column; justify-content: space-between; gap: 0.8rem; }
+.status--compact li { gap: 0.4rem; }
+
+.panel h3 { margin: 1rem 0 0.5rem; font-size: 0.8rem; color: #a1a1aa; font-weight: 600; }
+.muted { color: #a1a1aa; }
+.small { font-size: 0.82rem; }
+.panel p.small { margin: 0.6rem 0 0; }
+
+button.primary { width: 100%; padding: 0.7rem; background: #22d3ee; font-weight: 600; }
+
+.form { display: grid; gap: 0.6rem; }
+.form label, .form__inline { display: grid; gap: 0.25rem; font-size: 0.82rem; color: #a1a1aa; }
+.form__inline { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid #27272a; }
+input {
+  font: inherit; color: #fafafa; background: #0f0f12; border: 1px solid #3f3f46;
+  border-radius: 8px; padding: 0.45rem 0.6rem;
+}
+input:focus { outline: 2px solid #22d3ee; outline-offset: -1px; }
+
+.notice { margin: 0; padding: 0.65rem 0.9rem; border-radius: 10px; background: #14532d; color: #dcfce7; }
+.notice--error { background: #450a0a; color: #fecaca; }
+.notice--warn { background: #422006; color: #fde68a; margin-top: 0.6rem; }
+
+.dots { display: flex; gap: 0.35rem; margin: 0.4rem 0 0.8rem; }
+.dots__dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #52525b; }
+.dots__dot--on { background: #22d3ee; border-color: #22d3ee; }
+
+.chips { list-style: none; padding: 0; margin: 0.7rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chips li {
+  display: flex; align-items: center; gap: 0.2rem; background: #27272a;
+  border-radius: 999px; padding: 0.15rem 0.3rem 0.15rem 0.6rem; font-size: 0.8rem;
+}
+.chip__x, .signs__delete { background: transparent; color: #a1a1aa; padding: 0 0.35rem; }
+.chip__x:hover, .signs__delete:hover { color: #fca5a5; }
+
+.signs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.signs__item { display: flex; align-items: center; border-radius: 8px; }
+.signs__item--active { background: #27272a; }
+.signs__pick {
+  flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;
+  background: transparent; color: inherit; text-align: left; padding: 0.4rem 0.6rem;
+}
+.signs__pick span { font-size: 0.78rem; }
+
+.result { display: flex; flex-direction: column; gap: 0.2rem; }
+.result__gloss { font-size: 1.8rem; font-weight: 700; letter-spacing: 0.02em; color: #22d3ee; }
+.result__gloss--unknown { font-size: 1.2rem; color: #fca5a5; }
+
+.candidates { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.candidate { display: grid; grid-template-columns: 6.5rem 1fr 2.6rem; align-items: center; gap: 0.6rem; font-size: 0.85rem; }
+.candidate__gloss { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.candidate__bar { position: relative; height: 8px; background: #27272a; border-radius: 4px; }
+.candidate__fill { height: 100%; border-radius: 4px; background: #71717a; }
+.candidate__fill--in { background: #22c55e; }
+.candidate__radius { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #fafafa; }
+.candidate__value { color: #a1a1aa; text-align: right; font-variant-numeric: tabular-nums; }
+
+.history { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.03em; word-spacing: 0.3em; }
+
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.overlay__count {
+  font-size: 7rem; font-weight: 800; color: #fafafa; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  animation: pop 1s ease-out;
+}
+@keyframes pop { from { transform: scale(1.4); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+.overlay--recording { place-items: start stretch; box-shadow: inset 0 0 0 4px #ef4444; border-radius: 12px; }
+.overlay__label {
+  justify-self: start; margin: 1rem; padding: 0.3rem 0.7rem; border-radius: 6px;
+  background: #ef4444; color: white; font-weight: 600; font-size: 0.9rem;
+}
+.overlay__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(0, 0, 0, 0.4); }
+.overlay__fill { height: 100%; background: #ef4444; animation: grow linear forwards; }
+@keyframes grow { from { width: 0; } to { width: 100%; } }

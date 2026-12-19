@@ -1,0 +1,7 @@
+node_modules/
+dist/
+frontend/public/mediapipe/
+frontend/public/models/
+__pycache__/
+.venv/
+*.db
